@@ -12,7 +12,7 @@
 :root{--u:min(100vw/1440,100svh/900);transition:--bgA 1.8s cubic-bezier(.45,0,.25,1),--bgB 1.8s cubic-bezier(.45,0,.25,1),--bgDeep 1.8s,--glow 1.8s,--ink 1.8s,--sub 1.8s,--esp 1.8s,--gold 1.8s,--pale 1.8s,--sh 1.8s}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bgA);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 38% at 50% 0%,color-mix(in srgb,var(--bgDeep) 45%,transparent),transparent 70%),radial-gradient(75% 24% at 50% 60%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 75%),linear-gradient(180deg,var(--bgA),color-mix(in oklab,var(--bgA) 55%,var(--bgB)) 42%,var(--bgB) 58%,color-mix(in oklab,var(--bgA) 80%,var(--bgDeep)))}
+.stage{user-select:none;-webkit-user-select:none;position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 38% at 50% 0%,color-mix(in srgb,var(--bgDeep) 45%,transparent),transparent 70%),radial-gradient(75% 24% at 50% 60%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 75%),linear-gradient(180deg,var(--bgA),color-mix(in oklab,var(--bgA) 55%,var(--bgB)) 42%,var(--bgB) 58%,color-mix(in oklab,var(--bgA) 80%,var(--bgDeep)))}
 .acct{position:absolute;left:calc(55*var(--u));top:calc(28*var(--u));display:flex;gap:calc(16*var(--u));align-items:center;z-index:5}
 .hex{width:calc(74*var(--u));height:calc(82*var(--u));background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;filter:drop-shadow(0 calc(4*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 35%,transparent))}
 .hex img{width:72%;height:72%;object-fit:contain}
@@ -31,7 +31,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 @keyframes rise{from{transform:translateY(70%) rotateX(85deg);opacity:0}to{transform:none;opacity:1}}
 .shadow{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:calc(470*var(--u));height:calc(38*var(--u));border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 45%,transparent),transparent);filter:blur(calc(4*var(--u)));z-index:1}
 .cardWrap{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:calc(440*var(--u));z-index:2;perspective:calc(1400*var(--u))}
-.card{aspect-ratio:4/3;border-radius:calc(26*var(--u));overflow:hidden;border:1px solid rgba(255,255,255,.4);box-shadow:0 calc(45*var(--u)) calc(90*var(--u)) color-mix(in srgb,var(--sh) 55%,transparent);position:relative;will-change:transform}
+.card{user-select:none;-webkit-user-select:none;touch-action:pan-y;aspect-ratio:4/3;border-radius:calc(26*var(--u));overflow:hidden;border:1px solid rgba(255,255,255,.4);box-shadow:0 calc(45*var(--u)) calc(90*var(--u)) color-mix(in srgb,var(--sh) 55%,transparent);position:relative;will-change:transform}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 38%,transparent 65%,rgba(0,0,0,.32))}
 .sel{position:absolute;left:50%;top:70%;transform:translateX(-50%);display:flex;gap:calc(24*var(--u));align-items:center;z-index:4}
@@ -45,7 +45,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .thumb.on{transform:translateY(calc(-30*var(--u)))}.thumb.on .disc{transform:scale(.9);box-shadow:none}
 .thumb label{display:block;margin-top:calc(10*var(--u));font-size:calc(14*var(--u));font-weight:700;cursor:pointer}
 .desc{position:absolute;left:calc(56*var(--u));bottom:calc(118*var(--u));max-width:calc(330*var(--u));font-size:calc(17*var(--u));line-height:1.4;z-index:4}
-.desc .script{font-family:"Great Vibes",cursive;font-size:calc(42*var(--u));color:var(--esp);line-height:1}
+.desc .script{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:calc(24*var(--u));font-weight:800;color:var(--esp);line-height:1.15;margin-bottom:calc(6*var(--u))}
 .ship{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(42*var(--u));display:flex;gap:calc(16*var(--u));align-items:center;z-index:4}
 .bar{width:calc(240*var(--u));height:calc(38*var(--u));background:#fff;border-radius:999px;padding:calc(4*var(--u));position:relative}
 .fill{height:100%;background:var(--esp);border-radius:999px;transition:width .9s cubic-bezier(.22,1,.36,1);position:relative}
@@ -70,7 +70,7 @@ footer{padding:34px 22px;text-align:center;color:var(--sub);background:var(--bgA
 .heroBox{position:relative;height:calc(430*var(--u))}
 .giant{font-size:min(17.5vw,calc(86*var(--u)));top:13%;letter-spacing:-.03em}.cardWrap{width:calc(305*var(--u));top:58%}.shadow{top:88%;width:calc(280*var(--u))}
 .sel{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin-top:calc(38*var(--u))}
-.thumb,.thumb .disc{width:calc(62*var(--u));height:calc(62*var(--u))}.thumb label{font-size:calc(11*var(--u))}.thumbs{gap:calc(12*var(--u))}
+.thumb,.thumb .disc{width:calc(50*var(--u));height:calc(50*var(--u))}.thumb label{font-size:calc(9.5*var(--u))}.thumbs{gap:calc(7*var(--u))}.sel{gap:calc(8*var(--u))}.arrow{width:calc(34*var(--u));height:calc(34*var(--u))}.desc{margin-top:calc(26*var(--u))}.ship{flex-wrap:nowrap;white-space:nowrap}.bar{width:calc(170*var(--u))}
 .desc{max-width:none}.ship{justify-content:center}.actions{display:flex;justify-content:space-between}}
 @media(min-width:821px){.actions{display:contents}.heroBox{display:contents}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -97,7 +97,7 @@ footer{padding:34px 22px;text-align:center;color:var(--sub);background:var(--bgA
 <footer>© Harry's Room · harrysroom.de · <a href="https://wa.me/4917670730136">WhatsApp</a> · <a href="https://www.instagram.com/hxxn.knx">Instagram</a></footer>
 <script>
 const P=[
-{name:"The Society Lounge",short:"SOCIETY",cat:"SHISHA · HOCHHEIM",img:"https://harrysroom.github.io/the_society/card-shisha.jpg",logo:"https://harrysroom.github.io/the_society/logo.jpg",url:"https://harrysroom.github.io/the_society/",desc:"3D-Galerie, Speisekarte und Admin-Bereich — Bilder und Preise selbst ändern, live gespeichert.",theme:{bgA:"#2A1E52",bgB:"#6A4FB8",bgDeep:"#17102E",glow:"#9A80E0",ink:"#F4EFE2",sub:"#C9B8F2",esp:"#241845",gold:"#F4C430",pale:"#E8DFF8",sh:"#120A28"}},
+{name:"The Society Lounge",short:"SOCIETY",cat:"SHISHA · HOCHHEIM",img:"https://harrysroom.github.io/the_society/card-shisha.jpg",logo:"https://tdfwyqdrogvmoyhljolj.supabase.co/storage/v1/object/public/society-media/logo.jpg",url:"https://harrysroom.github.io/the_society/",desc:"3D-Galerie, Speisekarte und Admin-Bereich — Bilder und Preise selbst ändern, live gespeichert.",theme:{bgA:"#2A1E52",bgB:"#6A4FB8",bgDeep:"#17102E",glow:"#9A80E0",ink:"#F4EFE2",sub:"#C9B8F2",esp:"#241845",gold:"#F4C430",pale:"#E8DFF8",sh:"#120A28"}},
 {name:"Aquila",short:"AQUILA",cat:"RESTAURANT · HOCHHEIM",img:"https://harrysroom.github.io/aquila/card-pizza.jpg",url:"https://harrysroom.github.io/aquila/",desc:"Steinofenpizza, bewegte Bewertungen und Öffnungszeiten mit Live-Status.",theme:{bgA:"#EC8961",bgB:"#FBCDAA",bgDeep:"#CD5C34",glow:"#FFE2C8",ink:"#2A1A14",sub:"#5A3426",esp:"#3A1D0E",gold:"#F6A35C",pale:"#FCE4D4",sh:"#78280E"}},
 {name:"Das Brotbackstübchen",short:"BROT",cat:"BÄCKEREI · HOCHHEIM",img:"https://harrysroom.github.io/brotbackstuebchen/card-brot.jpg",url:"https://harrysroom.github.io/brotbackstuebchen/",desc:"Natursauerteig, Frühstück und echte Kundenstimmen — warm und hochwertig.",theme:{bgA:"#BFAF78",bgB:"#EFE6C6",bgDeep:"#9A8A50",glow:"#FBF6E2",ink:"#33300F",sub:"#57532A",esp:"#33300F",gold:"#D9D08A",pale:"#F8F3DE",sh:"#3D3510"}},
 {name:"Kiosk Hochheim Mitte",short:"KIOSK",cat:"PAKETE · GELDTRANSFER",img:"https://harrysroom.github.io/kiosk-hochheim/images/kaffee.png",url:"https://harrysroom.github.io/kiosk-hochheim/",desc:"Live-Öffnungszeiten mit analoger 3D-Uhr, echte Logos und Produktbilder.",theme:{bgA:"#7DB4D6",bgB:"#DDEFF8",bgDeep:"#4C8DB8",glow:"#F0FAFF",ink:"#12304A",sub:"#2D5470",esp:"#12304A",gold:"#6FE0DE",pale:"#EAF6FC",sh:"#12304A"}},

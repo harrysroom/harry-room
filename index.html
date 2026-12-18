@@ -26,11 +26,11 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .feat{display:flex;gap:calc(14*var(--u));align-items:center;justify-content:flex-end;margin-top:calc(16*var(--u));text-align:left}
 .feat .hex{width:calc(54*var(--u));height:calc(60*var(--u));color:var(--esp);font-size:calc(24*var(--u))}
 .feat b{font-size:calc(18*var(--u));display:block}.feat span{font-size:calc(11*var(--u));font-weight:600;letter-spacing:.16em;color:var(--sub)}
-.giant{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:calc(185*var(--u));font-weight:900;letter-spacing:-.05em;color:#fff;white-space:nowrap;z-index:1;pointer-events:none;text-shadow:0 calc(18*var(--u)) calc(45*var(--u)) color-mix(in srgb,var(--sh) 35%,transparent)}
+.giant{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:calc(235*var(--u));font-weight:900;letter-spacing:-.05em;color:#fff;white-space:nowrap;z-index:1;pointer-events:none;text-shadow:0 calc(18*var(--u)) calc(45*var(--u)) color-mix(in srgb,var(--sh) 35%,transparent)}
 .giant .ch{display:inline-block;animation:rise .85s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes rise{from{transform:translateY(55%);opacity:0}to{transform:none;opacity:1}}
 .shadow{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:calc(470*var(--u));height:calc(38*var(--u));border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 45%,transparent),transparent);filter:blur(calc(4*var(--u)));z-index:1}
-.cardWrap{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:calc(500*var(--u));z-index:2;perspective:calc(1400*var(--u))}
+.cardWrap{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:calc(440*var(--u));z-index:2;perspective:calc(1400*var(--u))}
 .card{aspect-ratio:4/3;border-radius:calc(26*var(--u));overflow:hidden;border:1px solid rgba(255,255,255,.4);box-shadow:0 calc(45*var(--u)) calc(90*var(--u)) color-mix(in srgb,var(--sh) 55%,transparent);position:relative;will-change:transform}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 38%,transparent 65%,rgba(0,0,0,.32))}
@@ -45,12 +45,12 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .thumb.on{transform:translateY(calc(-30*var(--u)))}.thumb.on .disc{transform:scale(.9);box-shadow:none}
 .thumb label{display:block;margin-top:calc(10*var(--u));font-size:calc(14*var(--u));font-weight:700;cursor:pointer}
 .desc{position:absolute;left:calc(56*var(--u));bottom:calc(118*var(--u));max-width:calc(330*var(--u));font-size:calc(17*var(--u));line-height:1.4;z-index:4}
-.desc .script{font-family:"Great Vibes",cursive;font-size:calc(42*var(--u));color:var(--gold);line-height:1}
+.desc .script{font-family:"Great Vibes",cursive;font-size:calc(42*var(--u));color:var(--esp);line-height:1}
 .ship{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(42*var(--u));display:flex;gap:calc(16*var(--u));align-items:center;z-index:4}
 .bar{width:calc(240*var(--u));height:calc(38*var(--u));background:#fff;border-radius:999px;padding:calc(4*var(--u));position:relative}
 .fill{height:100%;background:var(--esp);border-radius:999px;transition:width .9s cubic-bezier(.22,1,.36,1);position:relative}
 .fill:after{content:"";position:absolute;right:0;top:0;width:calc(18*var(--u));height:100%;background:var(--gold);border-radius:999px}
-.bar b{position:absolute;right:calc(16*var(--u));top:50%;transform:translateY(-50%);color:#fff;font-size:calc(16*var(--u))}
+.bar b{position:absolute;right:calc(16*var(--u));top:50%;transform:translateY(-50%);color:var(--esp);mix-blend-mode:normal;font-size:calc(16*var(--u))}
 .ship span{font-weight:600;font-size:calc(16*var(--u))}
 .act{position:absolute;bottom:calc(42*var(--u));display:flex;gap:calc(12*var(--u));align-items:center;font-size:calc(17*var(--u));font-weight:600;z-index:4;text-decoration:none}
 .act .key{width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;color:var(--esp);display:grid;place-items:center;font-weight:800;box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) color-mix(in srgb,var(--sh) 25%,transparent);transition:.3s}
@@ -128,7 +128,8 @@ function frame(t){mx+=(tx-mx)*.07;my+=(ty-my)*.07;const bob=Math.sin(t/4200*Math
 if(!busy)$("card").style.transform=`translate3d(${mx*10}px,${bob*-8}px,0) rotateY(${mx*9}deg) rotateX(${-my*5}deg)`;
 requestAnimationFrame(frame)}requestAnimationFrame(frame);
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
-auto=setInterval(()=>go(cur>=P.length-1?0:cur+1),4200);
+let heroSeen=true;new IntersectionObserver(es=>heroSeen=es[0].isIntersecting).observe($("stage"));
+auto=setInterval(()=>{if(heroSeen&&!document.hidden)go(cur>=P.length-1?0:cur+1)},4200);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script></body></html>
